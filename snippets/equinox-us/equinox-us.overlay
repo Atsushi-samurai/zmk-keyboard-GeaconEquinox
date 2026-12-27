@@ -90,3 +90,29 @@
 	};
 };
 #include "../../config/GeaconEquinox_US.keymap"
+
+/* Personal trackball orientation (US assembly): rotate the right
+ * trackball axes 90 degrees clockwise relative to the default US
+ * output, so rolling away moves the cursor up, right moves it right,
+ * toward moves it down, and left moves it left.
+ * Relative to the default US output: (x, y) -> (-y, x).
+ * The default listener already inverts X, hence swap + invert both
+ * raw axes. Correct in the central listener, before runtime scaling
+ * / scroll mapping. */
+/* Kconfig symbols are not available during devicetree preprocessing.
+ * The left shield defines EQUINOX_HAS_DIAL before this snippet is included. */
+#if defined(EQUINOX_HAS_DIAL)
+&{/right_tb_listener} {
+    input-processors = <&zip_xy_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
+                       <&mouse_runtime_input_processor>;
+    pointer {
+        input-processors = <&zip_xy_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
+                           <&mouse_runtime_input_processor>;
+    };
+    scroll {
+        input-processors = <&zip_xy_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
+                           <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,
+                           <&zip_xy_to_scroll_mapper>, <&scroll_runtime_input_processor>;
+    };
+};
+#endif
