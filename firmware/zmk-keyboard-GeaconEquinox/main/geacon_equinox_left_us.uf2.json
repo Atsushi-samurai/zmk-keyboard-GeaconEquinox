@@ -1,11 +1,11 @@
 {
   "artifact": {
     "name": "geacon_equinox_left_us.uf2",
-    "sha256": "6358534b8181d1202c8955f85966f2a5cf10f6133a41435d4c26d49e41e7fa5f"
+    "sha256": "dde118307be48aa0ced2d44f40a9fe5f44c19079d0864acd9310a6bf381a3026"
   },
   "generated": {
     ".config": "1d380146c82db5d184782a06a5df85b6ba8e8ce26d7d7dbc5e37f61c033092c3",
-    "zephyr.dts": "ee358da777104eeecbb9f9dec913a6f11882df4c8a00465141ed635f6b37939e"
+    "zephyr.dts": "37835ce96a37a9855b4d6b06585de273297d974ca8ef176d0c1dcdacc7562180"
   },
   "inputs": {
     "dependencies": {
@@ -455,7 +455,7 @@
       }
     },
     "source": {
-      "commit": "250134894cdb4cdff229cb8042b84613e79fc1a6",
+      "commit": "83257581450b0a6003f56bebf3c329adc4b9f4b4",
       "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "dirty": false,
       "untracked": {}
@@ -467,7 +467,7 @@
       "untracked": {}
     }
   },
-  "run_id": "39268800434",
+  "run_id": "52181686034",
   "schema": 1,
   "target": {
     "artifact-name": "geacon_equinox_left_us",
